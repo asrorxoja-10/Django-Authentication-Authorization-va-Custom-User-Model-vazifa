@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4 shadow-sm">
+            <h3 class="mb-4 text-center">Foydalanuvchi profili</h3>
+            <table class="table table-bordered">
+                <tr>
+                    <th>Email</th>
+                    <td>{{ user.email }}</td>
+                </tr>
+                <tr>
+                    <th>Username</th>
+                    <td>{{ user.username|default:"Kiritilmagan" }}</td>
+                </tr>
+                <tr>
+                    <th>Ism</th>
+                    <td>{{ user.first_name|default:"Kiritilmagan" }}</td>
+                </tr>
+                <tr>
+                    <th>Familiya</th>
+                    <td>{{ user.last_name|default:"Kiritilmagan" }}</td>
+                </tr>
+                <tr>
+                    <th>Telefon raqam</th>
+                    <td>{{ user.phone_number|default:"Kiritilmagan" }}</td>
+                </tr>
+                <tr>
+                    <th>Rol (Vazifa)</th>
+                    <td><span class="badge bg-info text-dark">{{ user.get_role_display }}</span></td>
+                </tr>
+                <tr>
+                    <th>Ro'yxatdan o'tgan sana</th>
+                    <td>{{ user.date_joined|date:"d.m.Y H:i" }}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

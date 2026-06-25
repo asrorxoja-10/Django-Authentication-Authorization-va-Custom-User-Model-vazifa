@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4 shadow-sm">
+            <h3 class="mb-4 text-center">Yangi kurs yaratish</h3>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="title" class="form-label">Kurs nomi</label>
+                    <input type="text" class="form-content form-control" id="title" name="title" required>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Kurs haqida tavsif (Description)</label>
+                    <textarea class="form-content form-control" id="description" name="description" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Saqlash</button>
+            </form>
+            <a href="{% url 'course_list' %}" class="btn btn-link w-100 mt-2 text-decoration-none">Orqaga qaytish</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

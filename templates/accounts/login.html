@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm">
+            <h3 class="mb-4 text-center">Tizimga kirish</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="btn btn-primary w-100 mt-3" type="submit">Kirish</button>
+            </form>
+            <p class="mt-3 text-center"><a href="{% url 'password_reset' %}">Parolni unutdingizmi?</a></p>
+            <p class="text-center">Yangi foydalanuvchimisiz? <a href="{% url 'register' %}">Ro'yxatdan o'tish</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
