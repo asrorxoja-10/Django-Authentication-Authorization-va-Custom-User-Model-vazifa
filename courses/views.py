@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required, permission_required
 from .models import Course
-
+#salom qarab turing nima bo'lishi qanday push qilishni 
 @login_required
 def course_list(request):
     courses = Course.objects.all()
